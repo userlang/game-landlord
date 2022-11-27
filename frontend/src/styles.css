@@ -25,7 +25,7 @@ html, body {
   overflow: hidden;
   font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--ink);
-  /* 牌桌夜景背景图（image/back.png 压缩版，308 KB） */
+  /* 牌桌夜景背景图（image/背景图.png 压缩版，308 KB） */
   background: #0a1410 url('/bg.jpg') center / cover no-repeat;
 }
 
