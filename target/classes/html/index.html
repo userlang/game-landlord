@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>斗地主</title>
+    <style type="text/css">
+        .top{
+            position: fixed;
+            top: 10px;
+            text-align: center;
+            left: 44%;
+            width: 12%;
+        }
+        .top .item{
+            width: 52.5px;
+            height: 75px;
+            background-image: url('/cards/back.png');
+            background-repeat: no-repeat; /* 取消重复 */
+            background-size: cover; /* 自适应宽高并覆盖整个元素 */
+            float: left;
+            text-align: center;
+            display: none;
+        }
+        .footer{
+            position: fixed;
+            bottom: 0;
+            text-align: center;
+            left: 15%;
+            width: 70%;
+              /* 让 div 水平居中 */
+        }
+        .footer .item{
+            width: 52.5px;
+            height: 75px;
+            position: relative; /* 添加相对定位 */
+            /*background-image: url('/cards/1.jpg');*/
+            background-repeat: repeat;
+            float: left;
+            margin-left: -26.25px;
+            text-align: center;
+            cursor: pointer; /* 添加指针样式以表示可点击 */
+            display: none;
+            background-repeat: no-repeat; /* 取消重复 */
+            background-size: cover; /* 自适应宽高并覆盖整个元素 */
+
+        }
+        .footer .item.clicked {
+            top: -20px; /* 当被点击时向上移动 5px */
+        }
+
+
+        .left{
+            margin-left: 10px;
+            margin-top: 10px;
+            width: 7%;
+            text-align: center;
+        }
+        .right{
+            margin-right: 10px;
+            margin-top: 10px;
+            width: 7%;
+            text-align: center;
+        }
+        .left .item{
+            width: 105px;
+            height: 150px;
+            background-image: url('/cards/back.png');
+            background-repeat: repeat;
+            float: top;
+            margin-top: -100px;
+            text-align: center;
+        }
+        .right .item{
+            width: 105px;
+            height: 150px;
+            background-image: url('/cards/back.png');
+            background-repeat: repeat;
+            float: top;
+            margin-top: -100px;
+            text-align: center;
+        }
+        .out{
+            position: fixed;
+            height: 300px;
+            top: 20%;
+            width: 50%;
+            left: 25%;
+
+
+        }
+        .out .out_div{
+
+            height: 75px;
+            width: 100%;
+
+            text-align: center;
+         border: coral solid 1px;
+
+        }
+        .out .out_div .item{
+            width: 52.5px;
+            height: 75px;
+            position: relative; /* 添加相对定位 */
+            /*background-image: url('/cards/1.jpg');*/
+            background-repeat: repeat;
+            float: left;
+            margin-left: -15.25px;
+            text-align: center;
+            cursor: pointer; /* 添加指针样式以表示可点击 */
+            background-repeat: no-repeat; /* 取消重复 */
+            background-size: cover; /* 自适应宽高并覆盖整个元素 */
+        }
+        .out button{
+
+            height: 30px;
+            width: 100%;
+
+            text-align: center;
+            font-size: 10px;
+            margin-top: 5px;
+            border: yellow solid 1px;
+        }
+
+
+    </style>
+
+</head>
+<body style="margin: 0px; text-align: center">
+<div class="top">
+
+    <div class="item" style=" background-image: url('/cards/1.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/2.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/3.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/4.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/5.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/6.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/7.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/8.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/9.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/10.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/11.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/12.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/13.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/14.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/15.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/16.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/17.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/18.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/19.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/20.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/21.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/22.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/23.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/24.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/25.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/26.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/27.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/28.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/29.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/30.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/31.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/32.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/33.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/34.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/35.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/36.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/37.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/38.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/39.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/40.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/41.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/42.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/43.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/44.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/45.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/46.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/47.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/48.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/49.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/50.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/51.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/52.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/53.jpg');"></div>
+    <div class="item" style=" background-image: url('/cards/54.jpg');"></div>
+</div>
+
+<div class="left" style="float: left;   ">
+    <div class="item" style="margin-top:0px;"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+</div>
+<div class="left" style="width: 100px;height: 100px;background-color: red;float: left">
+    <div style="font-size: 20px;display: none" id="left_show">地主</div>
+</div>
+
+
+<div class="right"style="float: right;  ">
+    <div class="item" style="margin-top:0px;"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+    <div class="item"></div>
+
+</div>
+<div class="right" style="width: 100px;height: 100px;background-color: red;float: right">
+    <div style="font-size: 20px;display: none" id="right_show">地主</div>
+</div>
+
+
+
+
+
+
+<div class="footer" style=" bottom: 10px; background-color: red">
+    <div class="item" v="5-17" style=" background-image: url('/cards/1.jpg');"></div>
+    <div class="item" v="5-16" style=" background-image: url('/cards/2.jpg');"></div>
+    <div class="item" v="2-3" style=" background-image: url('/cards/3.jpg');"></div>
+    <div class="item" v="2-4" style=" background-image: url('/cards/4.jpg');"></div>
+    <div class="item" v="2-5" style=" background-image: url('/cards/5.jpg');"></div>
+    <div class="item" v="2-6" style=" background-image: url('/cards/6.jpg');"></div>
+    <div class="item" v="2-7" style=" background-image: url('/cards/7.jpg');"></div>
+    <div class="item" v="2-8" style=" background-image: url('/cards/8.jpg');"></div>
+    <div class="item" v="2-9" style=" background-image: url('/cards/9.jpg');"></div>
+    <div class="item" v="2-10" style=" background-image: url('/cards/10.jpg');"></div>
+    <div class="item" v="2-11" style=" background-image: url('/cards/11.jpg');"></div>
+    <div class="item" v="2-12" style=" background-image: url('/cards/12.jpg');"></div>
+    <div class="item" v="2-13" style=" background-image: url('/cards/13.jpg');"></div>
+    <div class="item" v="2-14" style=" background-image: url('/cards/14.jpg');"></div>
+    <div class="item" v="2-15" style=" background-image: url('/cards/15.jpg');"></div>
+    <div class="item" v="3-3" style=" background-image: url('/cards/16.jpg');"></div>
+    <div class="item" v="3-4" style=" background-image: url('/cards/17.jpg');"></div>
+    <div class="item" v="3-5" style=" background-image: url('/cards/18.jpg');"></div>
+    <div class="item" v="3-6" style=" background-image: url('/cards/19.jpg');"></div>
+    <div class="item" v="3-7" style=" background-image: url('/cards/20.jpg');"></div>
+    <div class="item" v="3-8" style=" background-image: url('/cards/21.jpg');"></div>
+    <div class="item" v="3-9" style=" background-image: url('/cards/22.jpg');"></div>
+    <div class="item" v="3-10" style=" background-image: url('/cards/23.jpg');"></div>
+    <div class="item" v="3-11" style=" background-image: url('/cards/24.jpg');"></div>
+    <div class="item" v="3-12" style=" background-image: url('/cards/25.jpg');"></div>
+    <div class="item" v="3-13" style=" background-image: url('/cards/26.jpg');"></div>
+    <div class="item" v="3-14" style=" background-image: url('/cards/27.jpg');"></div>
+    <div class="item" v="3-15" style=" background-image: url('/cards/28.jpg');"></div>
+    <div class="item" v="4-3" style=" background-image: url('/cards/29.jpg');"></div>
+    <div class="item" v="4-4" style=" background-image: url('/cards/30.jpg');"></div>
+    <div class="item" v="4-5" style=" background-image: url('/cards/31.jpg');"></div>
+    <div class="item" v="4-6" style=" background-image: url('/cards/32.jpg');"></div>
+    <div class="item" v="4-7" style=" background-image: url('/cards/33.jpg');"></div>
+    <div class="item" v="4-8" style=" background-image: url('/cards/34.jpg');"></div>
+    <div class="item" v="4-9" style=" background-image: url('/cards/35.jpg');"></div>
+    <div class="item" v="4-10" style=" background-image: url('/cards/36.jpg');"></div>
+    <div class="item" v="4-11" style=" background-image: url('/cards/37.jpg');"></div>
+    <div class="item" v="4-12" style=" background-image: url('/cards/38.jpg');"></div>
+    <div class="item" v="4-13" style=" background-image: url('/cards/39.jpg');"></div>
+    <div class="item" v="4-14" style=" background-image: url('/cards/40.jpg');"></div>
+    <div class="item" v="4-15" style=" background-image: url('/cards/41.jpg');"></div>
+    <div class="item" v="1-3" style=" background-image: url('/cards/42.jpg');"></div>
+    <div class="item" v="1-4" style=" background-image: url('/cards/43.jpg');"></div>
+    <div class="item" v="1-5" style=" background-image: url('/cards/44.jpg');"></div>
+    <div class="item" v="1-6" style=" background-image: url('/cards/45.jpg');"></div>
+    <div class="item" v="1-7" style=" background-image: url('/cards/46.jpg');"></div>
+    <div class="item" v="1-8" style=" background-image: url('/cards/47.jpg');"></div>
+    <div class="item" v="1-9" style=" background-image: url('/cards/48.jpg');"></div>
+    <div class="item" v="1-10" style=" background-image: url('/cards/49.jpg');"></div>
+    <div class="item" v="1-11" style=" background-image: url('/cards/50.jpg');"></div>
+    <div class="item" v="1-12" style=" background-image: url('/cards/51.jpg');"></div>
+    <div class="item" v="1-13" style=" background-image: url('/cards/52.jpg');"></div>
+    <div class="item" v="1-14" style=" background-image: url('/cards/53.jpg');"></div>
+    <div class="item" v="1-15" style=" background-image: url('/cards/54.jpg');"></div>
+</div>
+<button id="ready" class="footer" style=" width:80px;bottom: 150px; margin-left: -2%" value="">准备</button>
+<button id="no_out_btn" class="footer" style=" width:80px;bottom: 150px; margin-left: 4%" value="">不出</button>
+<button id="out_btn" class="footer" style=" width:80px;bottom: 150px; margin-left: 10%" value="">出牌</button>
+<input  id="nickname_value" type="text" class="footer" style=" width:80px;bottom: 150px; margin-left: 16%" placeholder="请输入昵称 " value=""/>
+<button id="nickname" class="footer" style=" width:80px;bottom: 150px; margin-left: 22%" value="">设置昵称</button>
+<input  id="room_value" type="text" class="footer" style=" width:50px;bottom: 150px; margin-left: 28%" placeholder="房间id " value=""/>
+<button id="join_room" class="footer" style=" width:80px;bottom: 150px; margin-left: 34%" value="">加入房间</button>
+<button id="create_room" class="footer" style=" width:80px;bottom: 150px; margin-left: 40%" value="">创建房间</button>
+<button id="start_game" class="footer" style=" width:80px;bottom: 150px; margin-left: 46%" value="">开始游戏</button>
+<input  id="dizhu_value" type="text" class="footer" style=" width:50px;bottom: 150px; margin-left: 52%" placeholder="地主分 " value=""/>
+<button id="dizhu" class="footer" style=" width:80px;bottom: 150px; margin-left: 58%" value="">抢地主</button>
+<button id="this_show" class="footer" style=" width:80px;bottom: 150px; margin-left: 64%" value=""> </button>
+
+<div class="out">
+    <button>上家出的牌</button>
+    <div  id="left_out_poker" class="out_div ">
+<!--        <div class="item" style=" background-image: url('/cards/5.jpg');"></div>-->
+    </div>
+    <button>自己出的牌</button>
+    <div id="bottom_out_poker" class="out_div ">
+
+    </div>
+    <button>下家出的牌</button>
+    <div  id="right_out_poker" class="out_div ">
+
+    </div>
+
+</div>
+
+
+<script type="text/javascript">
+    var items = document.querySelectorAll('.footer .item');
+    items.forEach(function(item) {
+        item.addEventListener('click', function() {
+
+            item.classList.toggle('clicked');
+        });
+    });
+</script>
+
+<script type="text/javascript">
+
+    // 创建 WebSocket 对象，指定连接的 URL
+    var ws = new WebSocket('ws://127.0.0.1:8080/ratel');
+    // 在连接建立时触发的事件
+    ws.onopen = function() {
+        console.log('WebSocket 连接已建立');
+    };
+
+    // 在接收到消息时触发的事件
+    ws.onmessage = function(event) {
+
+        if(event==null){
+            return;
+        }
+        var str=event.data;//把事件对象转成字符串
+        var resultStr = str.replace(/\\u003d/g, ":");
+
+        console.log(resultStr)
+
+        var  result=JSON.parse(resultStr);//字符串转对象
+
+
+        if(result.code=='CODE_GAME_LANDLORD_CONFIRM'){//地主确认
+
+            var par_data= JSON.parse(result.data);//解析对象
+            alert(par_data.main_postion)
+            if(par_data.main_postion=='this'){
+             document.getElementById("this_show").style.display="block";
+            }
+            if(par_data.main_postion=='left'){
+                document.getElementById("left_show").style.display="block";
+            }
+            if(par_data.main_postion=='right'){
+                document.getElementById("right_show").style.display="block";
+            }
+
+            var poker_show = document.querySelectorAll(".top .item");
+            foreach(par_data.dipaiPokers,poker_show)
+
+            if(null!=par_data.pokers){
+
+                var poker_show = document.querySelectorAll(".footer .item");
+                foreach(par_data.pokers,poker_show)
+            }
+        }
+
+
+        if(result.code=='CODE_SHOW_POKERS'){   //展示扑克牌
+
+            var jsonData = JSON.parse(result.data);
+            alert(jsonData);
+            var poker_show = document.querySelectorAll(".footer .item");
+            foreach(jsonData,poker_show)
+
+        }
+
+    };
+    function foreach( jsonData,poker_show){
+        jsonData.forEach(function(poker) {
+            var pokerPanel = poker.pokerPanel;
+            var pokerType = poker.pokerType;
+            if(pokerType=='DIAMOND'){//方片
+                if(pokerPanel=='PANEL_3'){
+
+                    poker_show[41].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_4'){
+                    poker_show[42].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_5'){
+                    poker_show[43].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_6'){
+                    poker_show[44].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_7'){
+                    poker_show[45].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_8'){
+                    poker_show[46].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_9'){
+                    poker_show[47].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_10'){
+                    poker_show[48].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_11'){
+                    poker_show[49].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_12'){
+                    poker_show[50].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_13'){
+                    poker_show[51].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_14'){
+                    poker_show[52].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_15'){
+                    poker_show[53].style.display = "block";
+                }
+
+            }else if(pokerType=='SPADE'){//黑桃
+                if(pokerPanel=='PANEL_3'){
+
+                    poker_show[2].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_4'){
+                    poker_show[3].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_5'){
+                    poker_show[4].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_6'){
+                    poker_show[5].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_7'){
+                    poker_show[6].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_8'){
+                    poker_show[7].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_9'){
+                    poker_show[8].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_10'){
+                    poker_show[9].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_11'){
+                    poker_show[10].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_12'){
+                    poker_show[11].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_13'){
+                    poker_show[12].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_14'){
+                    poker_show[13].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_15'){
+                    poker_show[14].style.display = "block";
+                }
+
+
+            }else if(pokerType=='HEART'){//红桃
+                if(pokerPanel=='PANEL_3'){
+
+                    poker_show[15].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_4'){
+                    poker_show[16].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_5'){
+                    poker_show[17].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_6'){
+                    poker_show[18].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_7'){
+                    poker_show[19].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_8'){
+                    poker_show[20].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_9'){
+                    poker_show[21].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_10'){
+                    poker_show[22].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_11'){
+                    poker_show[23].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_12'){
+                    poker_show[24].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_13'){
+                    poker_show[25].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_14'){
+                    poker_show[26].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_15'){
+                    poker_show[27].style.display = "block";
+                }
+
+            }else if(pokerType=='CLUB'){//枣花
+                if(pokerPanel=='PANEL_3'){
+
+                    poker_show[28].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_4'){
+                    poker_show[29].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_5'){
+                    poker_show[30].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_6'){
+                    poker_show[31].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_7'){
+                    poker_show[32].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_8'){
+                    poker_show[33].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_9'){
+                    poker_show[34].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_10'){
+                    poker_show[35].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_11'){
+                    poker_show[36].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_12'){
+                    poker_show[37].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_13'){
+                    poker_show[38].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_14'){
+                    poker_show[39].style.display = "block";
+                }
+                if(pokerPanel=='PANEL_15'){
+                    poker_show[40].style.display = "block";
+                }
+
+            }else if(pokerType=='KING'){//王
+                if(pokerPanel=='PANEL_SMALL_KING'){
+                    poker_show[1].style.display = "block";
+
+                }
+                if(pokerPanel=='PANEL_BIG_KING'){
+                    poker_show[0].style.display = "block";
+                }
+
+            }
+
+
+
+        });
+
+    }
+
+    // 在发生错误时触发的事件
+    ws.onerror = function(event) {
+        console.error('WebSocket 错误: ', event);
+    };
+
+    // 在连接关闭时触发的事件
+    ws.onclose = function(event) {
+        console.log('WebSocket 连接已关闭');
+    };
+
+    //设置昵称
+    document.getElementById("nickname").onclick=function (){
+       var v= document.getElementById("nickname_value").value;
+        var CODE_CLIENT_NICKNAME_SET = {
+            code: 'CODE_CLIENT_NICKNAME_SET', // 你的消息代码值
+            data: ""+v+""
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_CLIENT_NICKNAME_SET_M = JSON.stringify(CODE_CLIENT_NICKNAME_SET);
+        ws.send(CODE_CLIENT_NICKNAME_SET_M);
+        // 发送消息给服务器
+    };
+    //创建房间
+    document.getElementById("create_room").onclick=function (){
+
+        var CODE_ROOM_CREATE = {
+            code: 'CODE_ROOM_CREATE', // 你的消息代码值
+            data: ""
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_ROOM_CREATE1 = JSON.stringify(CODE_ROOM_CREATE);
+        ws.send(CODE_ROOM_CREATE1);
+        // 发送消息给服务器
+    };
+    //加入房间
+    document.getElementById("join_room").onclick=function (){
+        var v= document.getElementById("room_value").value;
+        var CODE_ROOM_JOIN = {
+            code: 'CODE_ROOM_JOIN', // 你的消息代码值
+            data: ""+v+""
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_ROOM_JOIN1 = JSON.stringify(CODE_ROOM_JOIN);
+        ws.send(CODE_ROOM_JOIN1);
+        // 发送消息给服务器
+    };
+    //开始游戏
+
+    document.getElementById("start_game").onclick=function (){
+
+        var CODE_GAME_STARTING = {
+            code: 'CODE_GAME_STARTING', // 你的消息代码值
+            data: null
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_GAME_STARTING1 = JSON.stringify(CODE_GAME_STARTING);
+        ws.send(CODE_GAME_STARTING1);
+        // 发送消息给服务器
+    };
+
+
+    //抢地主
+    document.getElementById("dizhu").onclick=function (){
+        var v= document.getElementById("dizhu_value").value;
+        var intValue = parseInt(v);
+
+        var CODE_GAME_LANDLORD_ELECT = {
+            code: 'CODE_GAME_LANDLORD_ELECT', // 你的消息代码值
+            data: {"highestScore":intValue}
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_GAME_LANDLORD_ELECT1 = JSON.stringify(CODE_GAME_LANDLORD_ELECT);
+        ws.send(CODE_GAME_LANDLORD_ELECT1);
+        // 发送消息给服务器
+    };
+
+    //出牌
+    document.getElementById("out_btn").onclick=function (){
+        const clickedItems = document.querySelectorAll('.footer .item.clicked');
+        const targetDiv = document.getElementById('bottom_out_poker');
+        const attributeValues = [];
+        clickedItems.forEach(item => {
+            targetDiv.appendChild(item);
+            const value = item.getAttribute('v');
+            attributeValues.push(value);
+        });
+        var CODE_GAME_POKER_PLAY = {
+            code: 'CODE_GAME_POKER_PLAY', // 你的消息代码值
+            data: {"outPoker":attributeValues}
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_GAME_POKER_PLAY1 = JSON.stringify(CODE_GAME_POKER_PLAY);
+        ws.send(CODE_GAME_POKER_PLAY1);
+
+
+
+    };
+
+    //不出
+    document.getElementById("no_out_btn").onclick=function (){
+
+        var CODE_GAME_POKER_PLAY_PASS = {
+            code: 'CODE_GAME_POKER_PLAY_PASS', // 你的消息代码值
+            data: null
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_GAME_POKER_PLAY_PASS1 = JSON.stringify(CODE_GAME_POKER_PLAY_PASS);
+        ws.send(CODE_GAME_POKER_PLAY_PASS1);
+
+
+    };
+    //准备
+    document.getElementById("ready").onclick=function (){
+        alert('')
+        var CODE_GAME_READY = {
+            code: 'CODE_GAME_READY', // 你的消息代码值
+            data: null
+        };
+        // 将 msg 对象转换为 JSON 字符串
+        var CODE_GAME_READY1 = JSON.stringify(CODE_GAME_READY);
+        ws.send(CODE_GAME_READY1);
+
+
+    };
+
+
+
+</script>
+
+</body>
+</html>

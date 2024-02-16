@@ -1,0 +1,97 @@
+package server.event;
+
+import com.google.gson.JsonArray;
+import poker.entity.ClientSide;
+import poker.entity.Poker;
+import poker.entity.Room;
+import poker.enums.ClientEventCode;
+import poker.enums.ClientStatus;
+import poker.enums.RoomStatus;
+import poker.helper.PokerHelper;
+import server.ServerContext;
+import server.common.ChannelUtils;
+import server.common.JsonUtils;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
+//游戏开始监听器
+public class ServerEventListener_CODE_GAME_STARTING implements ServerEventListener{
+
+    @Override
+    public void call(ClientSide client, String data) {
+
+        //获取客户房间
+
+         Room room = ServerContext.getRoomId(client.getRoomId());
+
+         //获取房间中的客户端
+         LinkedList<ClientSide> clientSideList = room.getClientSideList();
+
+         //获取扑克并发牌
+
+         List<List<Poker>> lists = PokerHelper.distributePoker();
+
+         int i=0;
+         //给三个客户端发牌
+         for (ClientSide clientSide: room.getClientSideList()){
+            clientSide.setPokers(lists.get(i));
+            i++;
+           }
+         List<Poker> dipai = lists.get(3);//底牌
+        room.setLandlordPokers(dipai);
+
+
+        //随机选择一个客户端 叫开始地主玩家 并更新房间状态和相关信息
+        int startGrabIndex = (int) (Math.random() * 3);
+        ClientSide yudizhu = room.getClientSideList().get(startGrabIndex);
+        room.setCurrentSellClient(yudizhu.getId());
+
+        //设置房间的状态是游戏开始 并设置 创建时间和刷新时间
+        room.setRoomStatus(RoomStatus.STARTING);
+        room.setCreateTime(System.currentTimeMillis());
+        room.setLastFlushTime(System.currentTimeMillis());
+        //记录第一个有资格叫地主的玩家
+        room.setFirstSellClient(yudizhu.getId());
+
+        //声明一个其他扑克牌的集合
+        List<List<Poker>> otherPoker=new ArrayList<>();
+        //遍历房间中的每一个客户端
+
+        for(ClientSide clientSide: room.getClientSideList()){
+            clientSide.setType(2);//2农民
+            clientSide.setStatus(ClientStatus.PLAYING);//开始打牌
+            if(client.getRole()==1){//玩家
+                //把牌推送给客户端
+                  String s = JsonUtils.toJson(clientSide.getPokers());
+
+
+                ChannelUtils.pushToClient(clientSide.getChannel(), ClientEventCode.CODE_SHOW_POKERS,s);
+            }
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}
