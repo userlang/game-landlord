@@ -1,37 +1,19 @@
 # 斗地主
-
+![img.png](img.png)
 #### 介绍
-斗地主
+
+春节期间做的棋盘游戏斗地主，基于netty面向客户端开发的，我比较注重功能，页面UI都是在网上东拼西凑找的图片素材，这游戏略微有点难度的就是 出牌算法和比牌算法，需要提前梳理好，一共17种规则比对，额外考虑好 春天，炸弹，火箭 房间分翻倍即可
+出牌规则 (炸弹，火箭)(单牌 对牌 三牌) (单顺子 双顺子 三顺子 四顺子)(三带单牌  飞机带单牌 三带对牌  飞机带对牌)(四带单牌  四带对牌 四顺子带单牌  四顺子带对牌) 每种牌型不同分
+比牌规则：遇见相同牌型时，比对出牌结束索引来计算谁牌大
 
 #### 软件架构
-软件架构说明
-
-
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
+后端使用java语言的Netty框架进行开发，基于WebSocket协议分发事件进行处理
 
 #### 使用说明
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+1. 后端代码已开源70%
+2. 可以随意对接客户端App或前端
 
 
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+#### 致谢！~
+ 如果喜欢里面的部分逻辑，请点个Star在收藏吧！辛苦您在百忙之中的阅读
