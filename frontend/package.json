@@ -1,0 +1,28 @@
+{
+  "name": "game-landlord-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "斗地主前端（WebSocket 客户端），对接 game-landlord Netty 后端",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "mock": "tsx mock/server.ts",
+    "mock:strict": "tsx mock/server.ts --strict",
+    "test:flow": "tsx scripts/flow.test.ts",
+    "test:parse": "tsx scripts/parse.test.ts",
+    "test:flow:strict": "tsx scripts/flow.test.ts --strict",
+    "ui": "tsx scripts/ui.shots.ts",
+    "test": "npm run test:parse && npm run test:flow && npm run test:flow:strict"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "ws": "^8.18.0"
+  }
+}

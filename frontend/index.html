@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>斗地主 · Netty WebSocket</title>
+    <link rel="icon" href="/cards/2.jpg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="felt-glow"></div>
+      <div class="grain"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="suit s">♠</span>
+          <span class="suit h">♥</span>
+          <h1>斗地主</h1>
+          <span class="sub">Java + Netty + WebSocket</span>
+        </div>
+        <div class="meta">
+          <span id="badge-mode" class="chip" title="后端是否下发了出牌广播">协议 · —</span>
+          <span id="badge-room" class="chip">房间 —</span>
+          <span id="badge-score" class="chip">底分 —</span>
+          <span id="badge-conn" class="chip conn">连接中</span>
+        </div>
+      </header>
+
+      <main id="stage" class="stage"></main>
+
+      <aside id="log" class="log" aria-label="事件日志">
+        <div class="log-title">事件流</div>
+        <ul id="log-list"></ul>
+      </aside>
+
+      <div id="toasts" class="toasts"></div>
+      <div id="modal-root" class="modal-root" hidden></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
