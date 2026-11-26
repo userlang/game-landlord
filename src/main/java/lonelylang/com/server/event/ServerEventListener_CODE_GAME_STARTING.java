@@ -74,6 +74,24 @@ public class ServerEventListener_CODE_GAME_STARTING implements ServerEventListen
 
         }
 
+        //开局全员昵称公告：叫分事件只带「叫分者 + 下家」两个昵称，
+        //房主的昵称此前从不下行（ROOM_JOIN 只广播加入者），导致叫分阶段
+        //左右座位长时间显示「等待中/玩家 #id」。这里一次性把三人
+        //clientId→nickname 全量发给每个玩家。
+        List<Map<String,Object>> members=new ArrayList<>();
+        for(ClientSide c: room.getClientSideList()){
+            Map<String,Object> m=new HashMap<>();
+            m.put("clientId", c.getId());
+            m.put("nickname", c.getNickname());
+            members.add(m);
+        }
+        String memberJson=JsonUtils.toJson(members);
+        for(ClientSide clientSide: room.getClientSideList()){
+            if(clientSide.getRole()==1){
+                ChannelUtils.pushToClient(clientSide.getChannel(), ClientEventCode.CODE_ROOM_MEMBERS, memberJson);
+            }
+        }
+
         //广播随机选出的首个叫分者：不带 preClientId 表示「叫分开始」公告，
         //否则客户端不知道谁先叫，随机机制等于不存在（只能靠手动点「轮到我」）。
         Map<String,Object> open=new HashMap<>();

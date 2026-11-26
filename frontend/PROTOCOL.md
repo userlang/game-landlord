@@ -115,6 +115,7 @@
 | `CODE_ROOM_JOIN_FAIL_BY_INEXIST` | `{"roomId":"<id>"}` | 房间不存在 |
 | `CODE_ROOM_PLAY_FAIL_BY_INEXIST1` | `{"roomId":..,"roomOwner":..}` | 房间人数已满（注意 code 名字是「出牌-房间不存在」，被复用为「人满」） |
 | `CODE_SHOW_POKERS` | **两种形态** | ① 开局手牌：JSON 数组；② 出牌后：§3.3 `{"nextClientId"="2","nextNickName"="xx"}`。前端按首字符 `[` 区分 |
+| `CODE_ROOM_MEMBERS` | §3.1 | 发牌后一次性公告全员昵称：`[{"clientId":9,"nickname":"房主甲"}, ...]`（修复叫分阶段昵称缺失，见 §6.8） |
 | `CODE_GAME_LANDLORD_ELECT` | §3.2 | `roomId/roomOwner/roomClientCount/preClientNickname/preClientId/nextClientNickname/nextClientId/highestScore/currentLandlordId`（`highestScore=0` 时**没有** `preClientId`/`currentLandlordId`） |
 | `SCORE_SMALL` | `null` | 叫分不合法（≤ 上家叫分） |
 | `CODE_GAME_LANDLORD_CYCLE` | `null` | 一圈都没叫，重新发牌 |
@@ -288,6 +289,22 @@ Gson 把 JSON 数字解析成 `Double`，强转 `Integer` 抛 `ClassCastExceptio
 - `parseScore` 没有为 `SINGLE_STRAIGHT` 建分支，落到末尾返回 `-1`；于是**任何顺子的 score 都是 -1**，
   顺子之间比大小永远 `lastScore >= currentScore` 成立 → **顺子压不了顺子**（炸弹除外）。
   前端 `rules.ts` 原样复刻，保证本地预校验与服务端判定一致。
+
+### 6.8 叫分阶段对手昵称更新慢 —— ✅ 本仓库后端已修复
+
+房主的昵称此前**从不下发**：`CODE_ROOM_JOIN` 只广播加入者（§6.3 且只带 joiner 的
+clientId/nickname），`CODE_ROOM_CREATE_SUCCESS` 只发给房主本人。于是 B、C 互相知道昵称，
+却都不知道 A（房主）的；叫分事件也只带「叫分者+下家」两个昵称。房主昵称要等到
+某个叫分事件恰好提到他才会出现 —— 表现为叫分阶段左右头像旁的昵称迟迟是「等待中/玩家 #id」。
+
+**修复**：`CODE_GAME_STARTING` 发牌后新增 `CODE_ROOM_MEMBERS` 下行（真 JSON 数组
+`[{clientId, nickname}, ...]`），一次性公告全部三人。前端 `store.learnName` 吸收，
+并且 `resetForDeal`（重发牌 / 再来一局）不再清空 `players`/`seatCache`——昵称是跨局知识，
+同桌连打时清掉会让昵称再次回退；整房退出（`resetAll`）才全清。
+
+> 另注：握手后服务端 `Thread.sleep(2000)` 才下发 `CODE_CLIENT_CONNECT`
+> （`WebSocketTransferHandler`），所以「连接 → 可建房」天然有 2 秒延迟；
+> 昵称在 join 之前必然已设置，与本缺陷无关。
 
 
 ## 7. 完整时序

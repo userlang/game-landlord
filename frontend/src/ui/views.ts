@@ -80,18 +80,29 @@ export function viewRoom(store: Store, act: { ready: () => void; exit: () => voi
 
 /* ─────────────────────── 牌桌 ─────────────────────── */
 
+/** 地主定了就用地主图，否则（含叫分阶段）一律农民图；左右各用各的素材。 */
+function avatarSrc(store: Store, seat: Seat, p: PlayerState): string {
+  const isLord = store.landlordId !== 0 && p.clientId === store.landlordId;
+  return `/avatars/${seat}-${isLord ? 'landlord' : 'farmer'}.png`;
+}
+
 function seatCard(store: Store, seat: Seat, active: boolean): HTMLElement {
   const p = store.seatView(seat);
+  const known = store.landlordId !== 0;
+  const isLord = known && p.clientId === store.landlordId;
   const tags: HTMLElement[] = [];
-  if (p.clientId && store.landlordId === p.clientId) tags.push(h('span', { class: 'tag landlord', text: '地主' }));
+  if (known && p.clientId) tags.push(h('span', { class: `tag ${isLord ? 'landlord' : 'farmer'}`, text: isLord ? '地主' : '农民' }));
   if (p.remain !== null) tags.push(h('span', { class: 'tag count', text: `${p.remain} 张` }));
-  if (p.clientId && store.landlordId !== p.clientId) tags.push(h('span', { class: 'tag', text: '农民' }));
   const name = seat === 'self'
     ? `${store.nickname || '你'}（你）`
     : p.nickname || (p.clientId ? `玩家 #${p.clientId}` : '等待中');
+  // 左右座位用角色头像；自己的座位（底部）不用头像，只保留文字标记。
+  const avatar = seat === 'self'
+    ? null
+    : h('div', { class: 'avatar' }, [h('img', { src: avatarSrc(store, seat, p), alt: '' })]);
   return h('div', { class: `seat ${active ? 'turn' : ''}` }, [
     h('div', { class: 'row' }, [
-      h('div', { class: 'avatar', text: (name || '?').replace('（你）', '').slice(0, 1) }),
+      avatar,
       h('div', { class: 'who' }, [
         h('div', { class: 'nick', text: name }),
         h('div', { class: 'tags' }, tags),
@@ -110,8 +121,15 @@ function pile(store: Store, seat: Seat): HTMLElement {
     body.push(h('div', { class: 'cards' }, p.lastPlayed.map((c: Card) =>
       cardEl(cardImage(c), 'tiny fly', cardLabel(c)))));
   }
+  // 底部（自己）不用头像，只用文字标记地主 / 农民。
+  const role = seat === 'self' && store.landlordId !== 0
+    ? h('span', {
+        class: `tag ${store.landlordId === p.clientId ? 'landlord' : 'farmer'}`,
+        text: store.landlordId === p.clientId ? '地主' : '农民',
+      })
+    : null;
   return h('div', { class: 'pile' }, [
-    h('div', { class: 'who' }, [h('b', { text: label }), rule ? h('span', { text: rule }) : null]),
+    h('div', { class: 'who' }, [h('b', { text: label }), role, rule ? h('span', { text: rule }) : null]),
     ...body,
   ]);
 }

@@ -226,6 +226,9 @@ function startGame(room: Room): void {
   room.currentSeller = first.id;
   room.firstSeller = first.id;
   for (const c of seats) if (c.role === 1) send(c, 'CODE_SHOW_POKERS', jsonCards(c.hand));
+  // 开局全员昵称公告（与真实后端 CODE_ROOM_MEMBERS 一致）
+  const members = JSON.stringify(seats.map((c) => ({ clientId: c.id, nickname: c.nickname })));
+  for (const c of seats) if (c.role === 1) send(c, 'CODE_ROOM_MEMBERS', members);
   // 广播随机首发者（无 highestScore 字段 = 开局公告），与真实后端一致
   pushRoom(room, 'CODE_GAME_LANDLORD_ELECT', javaMap({
     roomId: room.id, nextClientId: first.id, nextClientNickname: first.nickname,

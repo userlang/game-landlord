@@ -359,6 +359,15 @@ export class Store {
         this.onShowPokers(data);
         break;
 
+      case ClientEvent.ROOM_MEMBERS: {
+        // 开局全员昵称公告：[{clientId, nickname}, ...]
+        for (const raw of parseArray(data)) {
+          const m = raw as Record<string, unknown>;
+          this.learnName(num(m.clientId, 0), str(m.nickname || m.clientNickname));
+        }
+        break;
+      }
+
       case ClientEvent.GAME_LANDLORD_ELECT:
         this.onElect(data);
         break;
@@ -837,8 +846,15 @@ export class Store {
     this.electAnnounced = false;
     this.dipai = [];
     this.result = null;
-    this.players = new Map();
-    this.seatCache = new Map();
+    // 同桌连打多局时 players / seatCache 要保留：昵称是跨局知识，
+    // 清掉会让左右座位在叫分开始后又变回「等待中」（叫分事件之前
+    // 后端不下发任何昵称）。整房退出走 resetAll 才全清。
+    for (const [, p] of this.players) {
+      p.isLandlord = false;
+      p.remain = null;
+      p.lastPlayed = null;
+      p.passed = false;
+    }
     this.player(this.clientId).nickname = this.nickname;
   }
 

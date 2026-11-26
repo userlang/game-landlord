@@ -36,6 +36,8 @@ public enum ClientEventCode implements Serializable {
 
 	CODE_GAME_STARTING("开始游戏"),
 
+	CODE_ROOM_MEMBERS("开局全员昵称公告"),
+
 	CODE_GAME_LANDLORD_ELECT("抢地主"),
 
 	CODE_GAME_LANDLORD_CONFIRM("地主确认"),
