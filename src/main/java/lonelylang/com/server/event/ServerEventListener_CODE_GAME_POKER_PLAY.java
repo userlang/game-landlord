@@ -95,14 +95,21 @@ public class ServerEventListener_CODE_GAME_POKER_PLAY implements ServerEventList
 
         //删除当前客户端出的牌
         client.getPokers().removeAll(currentPokers);
+        // 广播给所有玩家：带上牌面、出牌者、剩余手数，
+        // 否则其他客户端看不到任何人打了什么牌，也无法推进回合。
         Map<String ,Object> req=new HashMap<>();
-        req.put("\"nextClientId\"","\""+next.getId()+"\"");
-        req.put("\"nextNickName\"","\""+next.getNickname()+"\"");
+        req.put("sellerId", client.getId());
+        req.put("sellerNickname", client.getNickname());
+        req.put("nextClientId", next.getId());
+        req.put("nextNickName", next.getNickname());
+        req.put("remain", client.getPokers().size());
+        req.put("played", currentPokers);
+        String playPayload = JsonUtils.toJson(req);
         //遍历所有客户端
         for (ClientSide client1 : room.getClientSideList()) {
             if (client1.getRole() == 1) {//如果当前是玩家
                 //	打出去 展示 CODE_SHOW_POKERS("展示Poker"),
-                ChannelUtils.pushToClient(client.getChannel(), ClientEventCode.CODE_SHOW_POKERS, req.toString());
+                ChannelUtils.pushToClient(client1.getChannel(), ClientEventCode.CODE_SHOW_POKERS, playPayload);
             }
         }
         //如果客户端扑克不等于空

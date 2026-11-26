@@ -44,24 +44,27 @@ public class PokerHelper {
     }
     //发牌
     public static List<List<Poker>> distributePoker(){
-        shuffle(pokers54);
+        // 洗牌前先复制一份：静态 pokers54 会被多个房间并发 shuffle/读取，
+        // 直接洗共享列表会导致两家拿到同一副牌（重复牌）。
+        List<Poker> deck = new ArrayList<>(pokers54);
+        shuffle(deck);
         List<List<Poker>> result=new ArrayList<>(4);
         List<Poker> list1=new ArrayList<>();
         List<Poker> list2=new ArrayList<>();
         List<Poker> list3=new ArrayList<>();
         List<Poker> list4=new ArrayList<>();
-        for (int i=0;i<pokers54.size();i++){
+        for (int i=0;i<deck.size();i++){
 
             if(i<=2){
-                list4.add(pokers54.get(i));
+                list4.add(deck.get(i));
                 continue;
             }
             if(i%3==0){
-                list1.add(pokers54.get(i));
+                list1.add(deck.get(i));
             }else if(i%3==1){
-                list2.add(pokers54.get(i));
+                list2.add(deck.get(i));
             }else if(i%3==2){
-                list3.add(pokers54.get(i));
+                list3.add(deck.get(i));
             }
         }
         sort(list1);

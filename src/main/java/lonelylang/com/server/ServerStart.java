@@ -25,6 +25,16 @@ public class ServerStart {
 
     public static void main(String[] args) throws InterruptedException {
 
+        // 端口：默认 8080，可用 -Dserver.port=xxxx 或第一个命令行参数覆盖
+        int port = Integer.getInteger("server.port", 8080);
+        if (args.length > 0) {
+            try {
+                port = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        final int listenPort = port;
+
     //创建事件循环组
         EventLoopGroup parentGroup= Epoll.isAvailable()?new EpollEventLoopGroup(): new NioEventLoopGroup();
         EventLoopGroup childGroup= Epoll.isAvailable()?new EpollEventLoopGroup(): new NioEventLoopGroup();
@@ -33,7 +43,7 @@ public class ServerStart {
        ServerBootstrap serverBootstrap= new ServerBootstrap()
                .group(parentGroup,childGroup)
                .channel(Epoll.isAvailable()? EpollServerSocketChannel.class: NioServerSocketChannel.class)
-               .localAddress(new InetSocketAddress(8080))
+               .localAddress(new InetSocketAddress(listenPort))
                .childHandler(new ChannelInitializer() {
                    //设置初始化程序
                    @Override
@@ -54,6 +64,7 @@ public class ServerStart {
                });
        //绑定服务器并开始监听端口
        ChannelFuture sync = serverBootstrap.bind().sync();
+       System.out.println("斗地主服务已启动： ws://" + serverBootstrap.config().localAddress() + "/ratel");
 
        //等待服务器关闭
        sync.channel().closeFuture().sync();

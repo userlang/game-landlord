@@ -9,7 +9,7 @@ import lonelylang.com.server.common.ChannelUtils;
 import java.util.*;
 
 //查询房间列表
-public class ServerEventListener_CODE_ROOM_QUERY implements ServerEventListener{
+public class ServerEventListener_CODE_GET_ROOMS implements ServerEventListener{
     @Override
     public void call(ClientSide client, String data) {
 

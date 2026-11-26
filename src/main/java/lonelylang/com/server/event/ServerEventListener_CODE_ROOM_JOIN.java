@@ -40,6 +40,11 @@ public class ServerEventListener_CODE_ROOM_JOIN implements ServerEventListener{
              client.setRoomId(roomInfo.getId());
              client.setStatus(ClientStatus.READY);//准备好了
 
+             // 多人几乎同时加入时，各 join 跑在不同 Netty 线程上，
+             // 而 clientSideList 是普通 LinkedList（非线程安全）。不加锁会并发
+             // 读写导致 LinkedList$ListItr NPE，且 size()==3 判断可能被多个线程
+             // 同时命中、重复触发 GAME_STARTING（重复发牌）。按房间对象串行化。
+             synchronized (roomInfo) {
              ConcurrentSkipListMap<Integer, ClientSide> clientSideMap = (ConcurrentSkipListMap<Integer, ClientSide>)roomInfo.getClientSideMap();
              clientSideMap.put(client.getId(),client);
 
@@ -77,6 +82,7 @@ public class ServerEventListener_CODE_ROOM_JOIN implements ServerEventListener{
              ServerEventListener.get(ServerEventCode.CODE_GAME_STARTING).call(client,String.valueOf(roomInfo.getId()));
              return;
         }
+             }
 
 
 

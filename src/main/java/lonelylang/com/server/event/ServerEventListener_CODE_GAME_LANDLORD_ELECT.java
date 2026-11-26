@@ -26,15 +26,33 @@ public class ServerEventListener_CODE_GAME_LANDLORD_ELECT implements  ServerEven
         if(room==null){
             return;
         }
+
+        // 1) 叫分必须轮到自己：后端随机选出首个叫分者并逐家推进，
+        //    不在当前回合的叫分一律拒绝（否则有人能抢先叫分直接定局）。
+        if(room.getCurrentSellClient()!=client.getId()){
+            ChannelUtils.pushToClient(client.getChannel(), ClientEventCode.CODE_GAME_POKER_PLAY_ORDER_ERROR, null);
+            return;
+        }
+
          Map<String,Object> map = JsonUtils.fromJson(data, Map.class);
         int highestScore =(int)Double.parseDouble(map.get("highestScore")+"");
-        client.setShoutScore(highestScore);
+        if(highestScore<0||highestScore>3){
+            return;
+        }
 
-        if(highestScore!=0&&client.getPre().getShoutScore()!=-1&&highestScore<=client.getPre().getShoutScore()){
+        // 2) 叫分非 0 时必须高于「全场当前最高叫分」，而不是只跟上家比。
+        int currentMax=0;
+        for(ClientSide c:room.getClientSideList()){
+            if(c.getId()==client.getId()) continue;
+            if(c.getShoutScore()>currentMax) currentMax=c.getShoutScore();
+        }
+        if(highestScore!=0&&highestScore<=currentMax){
             //分数过于小
             ChannelUtils.pushToClient(client.getChannel(),ClientEventCode.SCORE_SMALL,null);
             return;
         }
+
+        client.setShoutScore(highestScore);
 
          if(highestScore==3){
              //如果是三分执行赋予地主逻辑
@@ -43,27 +61,27 @@ public class ServerEventListener_CODE_GAME_LANDLORD_ELECT implements  ServerEven
              return;
          }
 
-         //如果下家是发起家 那么本次就得给个了结了。
+         //3) 下家是发起家 = 一圈叫完。此时定「全场最高分者」为地主，
+         //   而不是最后叫的人；没人叫则重发牌。
          if(client.getNext().getId()==room.getFirstSellClient()){
-             if(highestScore==0){
-                 //如果分等于0 重新再来选地主吧
+             ClientSide winner=null;
+             int best=0;
+             for(ClientSide c:room.getClientSideList()){
+                 if(c.getShoutScore()>best){best=c.getShoutScore();winner=c;}
+             }
+             if(winner==null){
+                 //没人叫地主重新开始
                  for (ClientSide clientSide:room.getClientSideList()){
                      if(clientSide.getRole()==1){//如果角色是玩家
                          ChannelUtils.pushToClient(clientSide.getChannel(),ClientEventCode.CODE_GAME_LANDLORD_CYCLE,null);
                      }
                  }
-                 //没人叫地主重新开始
                  ServerEventListener.get(ServerEventCode.CODE_GAME_STARTING).call(client,null);
-
-             }else {
-                 //如果当前客户端 叫了1、2分之间
-                 room.setBaseScore(highestScore);
-                 confirmLandlord(client,room);
                  return;
-
-
              }
-
+             room.setBaseScore(best);
+             confirmLandlord(winner,room);
+             return;
          }
 
          //获取下一个客户端然后赋予当前需要处理的客户端
@@ -81,7 +99,10 @@ public class ServerEventListener_CODE_GAME_LANDLORD_ELECT implements  ServerEven
             result1 .put("nextClientNickname", next.getNickname());
             result1 .put("nextClientId", next.getId());
             result1 .put("highestScore", highestScore);
-            result1 .put("currentLandlordId", (Integer)map.get("currentLandlordId"));
+            // 叫分阶段还没有地主，room.landlordId 此时为 -1。
+            // 原代码 (Integer)map.get("currentLandlordId") 会把 Gson 解析出的
+            // Double 强转 Integer 而抛 ClassCastException（非终止叫分路径必崩）。
+            result1 .put("currentLandlordId", room.getLandlordId());
             result= result1 .toString();
         } else {
 

@@ -12,8 +12,10 @@ import lonelylang.com.server.common.ChannelUtils;
 import lonelylang.com.server.common.JsonUtils;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 //游戏开始监听器
 public class ServerEventListener_CODE_GAME_STARTING implements ServerEventListener{
@@ -70,6 +72,19 @@ public class ServerEventListener_CODE_GAME_STARTING implements ServerEventListen
             }
 
 
+        }
+
+        //广播随机选出的首个叫分者：不带 preClientId 表示「叫分开始」公告，
+        //否则客户端不知道谁先叫，随机机制等于不存在（只能靠手动点「轮到我」）。
+        Map<String,Object> open=new HashMap<>();
+        open.put("roomId", room.getId());
+        open.put("nextClientId", yudizhu.getId());
+        open.put("nextClientNickname", yudizhu.getNickname());
+        String openResult=open.toString();
+        for(ClientSide clientSide: room.getClientSideList()){
+            if(clientSide.getRole()==1){
+                ChannelUtils.pushToClient(clientSide.getChannel(), ClientEventCode.CODE_GAME_LANDLORD_ELECT, openResult);
+            }
         }
 
 

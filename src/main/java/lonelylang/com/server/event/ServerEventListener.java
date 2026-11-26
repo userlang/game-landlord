@@ -15,8 +15,7 @@ public interface ServerEventListener {
 	//存储所有监听器
 	Map<ServerEventCode, ServerEventListener> LISTENER_MAP = new HashMap<>();
 
-//	String LISTENER_PREFIX = "org.nico.ratel.landlords.server.event.ServerEventListener_";
-	String LISTENER_PREFIX = "server.event.ServerEventListener_";
+	String LISTENER_PREFIX = "lonelylang.com.server.event.ServerEventListener_";
 
 
 	@SuppressWarnings("unchecked")
