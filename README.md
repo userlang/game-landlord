@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🃏 斗地主 · Game Landlord
+# 🃏 斗地主 · Game
 
 **Java + Netty 后端 · TypeScript + Vite 前端 · WebSocket 实时对战**
 
