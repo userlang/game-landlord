@@ -6,14 +6,14 @@
 
 一张夜景牌桌，三个座位，54 张牌 —— 从发牌、叫分、抢地主到炸弹翻倍，全流程实时对战。
 
-![Java](https://img.shields.io/badge/Java-8-orange?logo=openjdk&logoColor=white)
-![Netty](https://img.shields.io/badge/Netty-4.1.89-red?logo=netty&logoColor=white)
-![WebSocket](https://img.shields.io/badge/WebSocket-实时通信-blue?logo=socketdotio&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-3-C71A36?logo=apachemaven&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white)
-![License](https://img.shields.io/badge/License-Apache%202.0-green)
+<img src="image/badges/java8.png" height="20" alt="Java 8">
+<img src="image/badges/netty.png" height="20" alt="Netty 4.1.89">
+<img src="image/badges/websocket.png" height="20" alt="WebSocket 实时通信">
+<img src="image/badges/maven.png" height="20" alt="Maven 3">
+<img src="image/badges/typescript.png" height="20" alt="TypeScript 5">
+<img src="image/badges/vite.png" height="20" alt="Vite 6">
+<img src="image/badges/nodejs.png" height="20" alt="Node.js 18+">
+<img src="image/badges/license.png" height="20" alt="License Apache 2.0">
 
 ![对战画面](image/5玩家正在对战.png)
 
@@ -84,11 +84,11 @@
 
 | 层 | 选型 | 说明 |
 |---|---|---|
-| 网络 | ![Netty](https://img.shields.io/badge/Netty-red?logo=netty&logoColor=white) `4.1.89` | NioEventLoopGroup + WebSocketServerProtocolHandler，1800s 读空闲心跳 |
+| 网络 | <img src="image/badges/netty-sm.png" height="20" alt="Netty"> `4.1.89` | NioEventLoopGroup + WebSocketServerProtocolHandler，1800s 读空闲心跳 |
 | 协议 | JSON 信封 `{code, data, info}` | 枚举名反射定位监听器类，事件即类 |
 | 规则 | `PokerHelper` | 洗牌/发牌/17 种牌型识别/比牌/春天与翻倍 |
-| 前端 | ![TypeScript](https://img.shields.io/badge/TS-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) | 手写 hyperscript 渲染，宽容解析后端三种 data 格式 |
-| 测试 | ![Node.js](https://img.shields.io/badge/Node-339933?logo=nodedotjs&logoColor=white) | tsx 驱动真实 Store/Transport 端到端跑局，无需浏览器 |
+| 前端 | <img src="image/badges/ts-sm.png" height="20" alt="TypeScript"> <img src="image/badges/vite-sm.png" height="20" alt="Vite"> | 手写 hyperscript 渲染，宽容解析后端三种 data 格式 |
+| 测试 | <img src="image/badges/node-sm.png" height="20" alt="Node.js"> | tsx 驱动真实 Store/Transport 端到端跑局，无需浏览器 |
 
 > 协议细节、后端已知缺陷与修复记录，全部写在
 > **[frontend/PROTOCOL.md](frontend/PROTOCOL.md)** —— 对接第三方客户端前先读它。
